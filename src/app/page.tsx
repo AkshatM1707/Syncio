@@ -1,10 +1,17 @@
+"use client";
+import { Button } from "@/components/ui/button";
+import { useAuthActions } from "@convex-dev/auth/react";
 
-import { AuthScreen } from "@/features/auth/components/auth-screen";
+
 
 export default function Home() {
+    const { signOut } = useAuthActions();
   return (
     <div >
-     <AuthScreen />
+     Logged In !
+     <Button onClick={() => signOut()}>
+      Sign Out
+      </Button>
     </div>
   );
 }
