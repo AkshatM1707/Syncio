@@ -7,7 +7,7 @@ import { SignUpCard } from "./sign-up-card";
 
 export const AuthScreen = () => {
   const [state, setState] = useState<SignInFlow>("signIn");
-
+  console.log("AuthScreen : User is authenticated.");
   return (
     <div className="min-h-screen w-full flex">
       

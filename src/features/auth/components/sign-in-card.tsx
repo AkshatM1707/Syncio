@@ -30,7 +30,7 @@ export const SignInCard = ({ setState }: SignInCardProps) => {
       email: "",
       password: "",
     },
-  });
+  }); 
 
   const { signIn } = useAuthActions();
 
@@ -45,11 +45,16 @@ export const SignInCard = ({ setState }: SignInCardProps) => {
       });
   });
 
-  const handleProviderSignIn = (value: "github" | "google") => () => {
-    setSigningIn(true);
-    signIn(value).finally(() => {
+  const handleProviderSignIn = async (value: "github" | "google") => {
+    try {
+      setSigningIn(true);
+      const response = await signIn(value);
+      console.log(response);
+    } catch (error) {
+      console.log(error);
+    }finally {
       setSigningIn(false);
-    });
+    }
   };
 
   return (
@@ -97,7 +102,9 @@ export const SignInCard = ({ setState }: SignInCardProps) => {
         <div className="flex flex-col gap-y-2.5">
           <Button
             disabled={signingIn}
-            onClick={handleProviderSignIn("google")}
+            onClick={async (e:React.MouseEvent)=>{
+              await handleProviderSignIn("google");
+            }}
             variant="outline"
             size="lg"
             className="w-full relative"
@@ -107,8 +114,8 @@ export const SignInCard = ({ setState }: SignInCardProps) => {
           </Button>
           <Button
             disabled={signingIn}
-            onClick={handleProviderSignIn("github")}
-            variant="outline"
+            onClick={() => void signIn("github")}
+            variant="outline" 
             size="lg"
             className="w-full relative"
           >

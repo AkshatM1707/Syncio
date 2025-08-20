@@ -26,6 +26,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+console.log(process.env.AUTH_GITHUB_ID);
   return (
     <ConvexAuthNextjsServerProvider>
     <html lang="en">
